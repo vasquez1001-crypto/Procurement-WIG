@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procurement Team 2026 WIG Dashboard</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --bg-2: #0d1728;
+      --surface: rgba(12, 22, 38, 0.94);
+      --surface-2: rgba(17, 31, 51, 0.96);
+      --text: #eef4ff;
+      --muted: #9db0cb;
+      --line: rgba(157, 176, 203, 0.18);
+      --primary: #86c5ff;
+      --primary-strong: #58a6ff;
+      --primary-soft: rgba(88, 166, 255, 0.14);
+      --accent: #7ee0c3;
+      --accent-soft: rgba(126, 224, 195, 0.14);
+      --amber: #f3c979;
+      --amber-soft: rgba(243, 201, 121, 0.14);
+      --danger: #ff8a8a;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(88, 166, 255, 0.14), transparent 32%),
+        radial-gradient(circle at top right, rgba(126, 224, 195, 0.09), transparent 24%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 28px 0 18px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(11, 21, 37, 0.92) 0%, rgba(14, 26, 45, 0.96) 100%);
+      color: #fff;
+      border-radius: 32px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(134, 197, 255, 0.16);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: -80px -40px auto auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(88, 166, 255, 0.22) 0%, rgba(88, 166, 255, 0) 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 50px);
+      line-height: 1.02;
+      max-width: 760px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-sub {
+      margin: 16px 0 0;
+      max-width: 850px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: rgba(238, 244, 255, 0.9);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .95fr;
+      gap: 18px;
+      margin-top: 24px;
+      align-items: stretch;
+    }
+
+    .hero-panel {
+      background: rgba(17, 31, 51, 0.78);
+      border: 1px solid rgba(134, 197, 255, 0.12);
+      border-radius: 22px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+    }
+
+    .hero-panel h3,
+    .section h2,
+    .card h3,
+    .milestone-card h3,
+    .timeline-card h3,
+    .table-card h3,
+    .note-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .hero-panel p {
+      margin: 0;
+      line-height: 1.65;
+      color: rgba(238, 244, 255, 0.9);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(8, 17, 31, 0.72);
+      border-bottom: 1px solid rgba(157, 176, 203, 0.12);
+    }
+
+    .nav-inner {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      padding: 12px 0;
+      overflow-x: auto;
+    }
+
+    .nav-inner a {
+      text-decoration: none;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(17, 31, 51, 0.82);
+      border: 1px solid rgba(157, 176, 203, 0.14);
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-inner a:hover {
+      background: rgba(88, 166, 255, 0.14);
+      border-color: rgba(134, 197, 255, 0.32);
+      transform: translateY(-1px);
+    }
+
+    main { padding: 22px 0 40px; }
+
+    .section {
+      margin-top: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card,
+    .milestone-card,
+    .timeline-card,
+    .table-card,
+    .note-card {
+      background: linear-gradient(180deg, rgba(12, 22, 38, 0.94) 0%, rgba(13, 23, 40, 0.98) 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .card {
+      padding: 22px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(134, 197, 255, 0.26), rgba(126, 224, 195, 0));
+    }
+
+    .card .label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .metric {
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 10px;
+      letter-spacing: -0.04em;
+    }
+
+    .target {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      width: fit-content;
+      margin-top: 12px;
+    }
+
+    .target.primary { background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(134, 197, 255, 0.2); }
+    .target.green { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(126, 224, 195, 0.2); }
+    .target.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(243, 201, 121, 0.2); }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .twocol {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+    }
+
+    .milestone-card,
+    .timeline-card,
+    .table-card,
+    .note-card {
+      padding: 22px;
+    }
+
+    .milestone-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .milestone {
+      display: grid;
+      grid-template-columns: 110px 1fr 130px;
+      gap: 14px;
+      align-items: center;
+      padding: 16px 16px;
+      border-radius: 18px;
+      background: var(--surface-2);
+      border: 1px solid rgba(157, 176, 203, 0.12);
+    }
+
+    .month {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .milestone strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .milestone span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .status {
+      justify-self: end;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .status.plan { background: var(--primary-soft); color: var(--primary); border-color: rgba(134, 197, 255, 0.2); }
+    .status.priority { background: var(--amber-soft); color: var(--amber); border-color: rgba(243, 201, 121, 0.2); }
+    .status.final { background: var(--accent-soft); color: var(--accent); border-color: rgba(126, 224, 195, 0.2); }
+
+    .timeline-band {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .quarter {
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--surface-2);
+      border: 1px solid rgba(157, 176, 203, 0.12);
+    }
+
+    .quarter .q {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .quarter ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .quarter li + li { margin-top: 6px; }
+
+    .heat {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .heat-row {
+      display: grid;
+      grid-template-columns: 170px 1fr 82px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .bar {
+      height: 12px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(157, 176, 203, 0.12);
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary-strong) 0%, #8dd7ff 100%);
+      box-shadow: 0 0 18px rgba(88, 166, 255, 0.28);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    .chip {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(134, 197, 255, 0.2);
+    }
+
+    .date-input,
+    .notes-input {
+      width: 100%;
+      border: 1px solid rgba(157, 176, 203, 0.18);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-radius: 12px;
+      font: inherit;
+      padding: 10px 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .date-input:focus,
+    .notes-input:focus {
+      outline: none;
+      border-color: rgba(134, 197, 255, 0.42);
+      background: rgba(255,255,255,0.06);
+      box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.16);
+    }
+
+    .date-input {
+      min-width: 155px;
+    }
+
+    .notes-input {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .footnote {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: rgba(88, 166, 255, 0.08);
+      border: 1px dashed rgba(134, 197, 255, 0.22);
+      border-radius: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .note-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .note {
+      padding: 16px;
+      background: var(--surface-2);
+      border: 1px solid rgba(157, 176, 203, 0.12);
+      border-radius: 18px;
+    }
+
+    .note strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .note p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 24px 0 8px;
+      text-align: center;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .twocol,
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 20px, 1220px); }
+      .hero-card { padding: 24px; border-radius: 24px; }
+      .kpi-grid,
+      .timeline-band { grid-template-columns: 1fr; }
+      .milestone { grid-template-columns: 1fr; }
+      .status { justify-self: start; }
+      .heat-row { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="eyebrow">2026 Wildly Important Goal</div>
+        <h1>Procurement Team KPI Dashboard</h1>
+        <p class="hero-sub">
+          Complete the remaining Kaizen action items so Procurement customers have timely and relevant information on the status of their requests and a clear understanding of the solicitation process.
+        </p>
+
+        <div class="hero-grid">
+          <div class="hero-panel">
+            <h3>Why this goal matters</h3>
+            <p>
+              This work is intended to alleviate bottlenecks and process hurdles in the solicitation process and make the City’s procurement process more effective, efficient, and user friendly.
+            </p>
+          </div>
+          <div class="hero-panel">
+            <h3>Primary success measures</h3>
+            <p>
+              Customer satisfaction surveys and KPI-driven implementation milestones. The dashboard below treats the eight scheduled action items as the operating targets for 2026 execution.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#kpis">KPIs</a>
+      <a href="#milestones">Milestones</a>
+      <a href="#timeline">Quarterly Timeline</a>
+      <a href="#actions">Action Register</a>
+      <a href="#management">Management Notes</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="section" id="kpis">
+      <div class="kpi-grid">
+        <article class="card">
+          <div>
+            <div class="label">KPI 01</div>
+            <div class="metric">8 / 8</div>
+            <h3>Kaizen action items completed</h3>
+            <p>All scheduled actions delivered by year-end to complete the remaining implementation work.</p>
+          </div>
+          <div class="target primary">Target: 100% complete by Nov. 2026</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="label">KPI 02</div>
+            <div class="metric">2</div>
+            <h3>User survey checkpoints</h3>
+            <p>Establish an initial baseline and close the loop with a final satisfaction survey at the end of the implementation cycle.</p>
+          </div>
+          <div class="target green">Target: Baseline by Mar. / Final by Nov.</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="label">KPI 03</div>
+            <div class="metric">1</div>
+            <h3>Single source of truth deployed</h3>
+            <p>Launch a centralized status and process-reference location for procurement users.</p>
+          </div>
+          <div class="target primary">Target: Live by June 2026</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="label">KPI 04</div>
+            <div class="metric">100%</div>
+            <h3>Core process communication package</h3>
+            <p>Roll out checklists, assignments, exception guidance, intake updates, and SOP references to improve clarity and consistency.</p>
+          </div>
+          <div class="target amber">Target: Foundations in Q1-Q2 / SOPs by Aug.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="milestones">
+      <div class="twocol">
+        <article class="milestone-card">
+          <h3>Milestone schedule</h3>
+          <p style="margin:0;color:var(--muted);line-height:1.55;">
+            The 2026 work plan is front-loaded, with most foundational actions due by the end of Q2 and user validation closing the cycle in Q4.
+          </p>
+
+          <div class="milestone-list">
+            <div class="milestone">
+              <div class="month">Apr. 2026</div>
+              <div>
+                <strong>Communication rollout</strong>
+                <span>Checklists, blog on COW Net, and follow-up communication package.</span>
+              </div>
+              <div class="status priority">Early priority</div>
+            </div>
+
+            <div class="milestone">
+              <div class="month">Mar. 2026</div>
+              <div>
+                <strong>User survey and intake update</strong>
+                <span>Baseline procurement user survey and updated intake form completed.</span>
+              </div>
+              <div class="status priority">Baseline set</div>
+            </div>
+
+            <div class="milestone">
+              <div class="month">Apr. 2026</div>
+              <div>
+                <strong>Governance and responsibility clarity</strong>
+                <span>Finalize exception process and communicate department assignments.</span>
+              </div>
+              <div class="status plan">Planned</div>
+            </div>
+
+            <div class="milestone">
+              <div class="month">June 2026</div>
+              <div>
+                <strong>Single source of truth implementation</strong>
+                <span>Centralized request-status and process reference system available to users.</span>
+              </div>
+              <div class="status plan">Planned</div>
+            </div>
+
+            <div class="milestone">
+              <div class="month">Aug. 2026</div>
+              <div>
+                <strong>Procurement SOP library</strong>
+                <span>Create SOPs with COW Net serving as the primary reference point.</span>
+              </div>
+              <div class="status plan">Planned</div>
+            </div>
+
+            <div class="milestone">
+              <div class="month">Nov. 2026</div>
+              <div>
+                <strong>Final satisfaction survey</strong>
+                <span>Close the loop on customer feedback and validate year-end process improvements.</span>
+              </div>
+              <div class="status final">Year-end closeout</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-card" id="timeline">
+          <h3>Execution profile</h3>
+          <p style="margin:0;color:var(--muted);line-height:1.55;">
+            The milestone load shows where management attention is most needed during the year.
+          </p>
+
+          <div class="heat">
+            <div class="heat-row">
+              <strong>Q1 groundwork</strong>
+              <div class="bar"><div class="fill" style="width: 25%;"></div></div>
+              <span>2 items</span>
+            </div>
+            <div class="heat-row">
+              <strong>Q2 rollout</strong>
+              <div class="bar"><div class="fill" style="width: 50%;"></div></div>
+              <span>4 items</span>
+            </div>
+            <div class="heat-row">
+              <strong>Q3 standardization</strong>
+              <div class="bar"><div class="fill" style="width: 13%;"></div></div>
+              <span>1 item</span>
+            </div>
+            <div class="heat-row">
+              <strong>Q4 validation</strong>
+              <div class="bar"><div class="fill" style="width: 13%;"></div></div>
+              <span>1 item</span>
+            </div>
+          </div>
+
+          <div class="timeline-band">
+            <div class="quarter">
+              <div class="q">Q1</div>
+              <ul>
+                <li>Survey procurement users</li>
+                <li>Update intake form</li>
+              </ul>
+            </div>
+            <div class="quarter">
+              <div class="q">Q2</div>
+              <ul>
+                <li>Roll out communication package</li>
+                <li>Finalize exception process</li>
+                <li>Communicate department assignments</li>
+                <li>Implement source-of-truth system</li>
+              </ul>
+            </div>
+            <div class="quarter">
+              <div class="q">Q3</div>
+              <ul>
+                <li>Create procurement SOPs</li>
+              </ul>
+            </div>
+            <div class="quarter">
+              <div class="q">Q4</div>
+              <ul>
+                <li>Complete final satisfaction survey</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="actions">
+      <article class="table-card">
+        <div class="section-head" style="margin-bottom:0;">
+          <div>
+            <h2>Action register</h2>
+            <p>Each action item translated into a management-ready dashboard register.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Workstream</th>
+                <th>Action</th>
+                <th>Date</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="chip">Process Governance</span></td>
+                <td>Finalize exception process and communication plan</td>
+                <td><input class="date-input" type="date" value="2026-04-30" /></td>
+                <td><textarea class="notes-input" placeholder="Enter notes"></textarea></td>
+              </tr>
+              <tr>
+                <td><span class="chip">Transparency</span></td>
+                <td>Implement one source of truth where users can find request status</td>
+                <td><input class="date-input" type="date" value="2026-06-30" /></td>
+                <td><textarea class="notes-input" placeholder="Enter notes"></textarea></td>
+              </tr>
+              <tr>
+                <td><span class="chip">Communications</span></td>
+                <td>Communication and follow-up rollout, including checklists and COW Net blog</td>
+                <td><input class="date-input" type="date" value="2026-04-30" /></td>
+                <td><textarea class="notes-input" placeholder="Enter notes"></textarea></td>
+              </tr>
+              <tr>
+                <td><span class="chip">Roles &amp; Ownership</span></td>
+                <td>Communicate department assignments</td>
+                <td><input class="date-input" type="date" value="2026-04-30" /></td>
+                <td><textarea class="notes-input" placeholder="Enter notes"></textarea></td>
+              </tr>
+              <tr>
+                <td><span class="chip">Customer Insight</span></td>
+                <td>Survey procurement users</td>
+                <td><input class="date-input" type="date" value="2026-03-31" /></td>
+                <td><textarea class="notes-input" placeholder="Enter notes"></textarea></td>
+              </tr>
+              <tr>
+                <td><span class="chip">Standardization</span></td>
+                <td>Create procurement SOPs with COW Net as reference</td>
+                <td><input class="date-input" type="date" value="2026-08-31" /></td>
+                <td><textarea class="notes-input" placeholder="Enter notes"></textarea></td>
+              </tr>
+              <tr>
+                <td><span class="chip">Process Intake</span></td>
+                <td>Update the intake form</td>
+                <td><input class="date-input" type="date" value="2026-03-31" /></td>
+                <td><textarea class="notes-input" placeholder="Enter notes"></textarea></td>
+              </tr>
+              <tr>
+                <td><span class="chip">Outcome Validation</span></td>
+                <td>Final satisfaction survey</td>
+                <td><input class="date-input" type="date" value="2026-11-30" /></td>
+                <td><textarea class="notes-input" placeholder="Enter notes"></textarea></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="footnote">
+          The original worksheet listed two month-end dates that do not exist on the calendar. This dashboard displays those items as June 2026 and November 2026 month-end targets so the execution view remains usable.
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="management">
+      <article class="note-card">
+        <h2>Management notes</h2>
+        <p style="margin:0;color:var(--muted);line-height:1.55;">
+          The dashboard reveals a straightforward implementation logic: establish baseline feedback early, clarify process ownership and communications in the first half of the year, standardize through SOPs in Q3, and validate customer experience in Q4.
+        </p>
+
+        <div class="note-list">
+          <div class="note">
+            <strong>Leading indicator</strong>
+            <p>The most important leading indicator is whether Q1 and Q2 milestones are completed on schedule. Delays in these foundational items will likely affect user satisfaction outcomes later in the year.</p>
+          </div>
+          <div class="note">
+            <strong>Lagging indicator</strong>
+            <p>The final satisfaction survey functions as the lagging indicator for whether the process changes improved visibility, usability, and customer confidence.</p>
+          </div>
+          <div class="note">
+            <strong>Recommended operating cadence</strong>
+            <p>Use a monthly milestone review, update the status of each action item, and compare completion against the quarter-by-quarter plan shown above.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      Procurement Team 2026 WIG Dashboard • Single-page HTML view for Canvas preview
+    </footer>
+  </main>
+</body>
+</html>
